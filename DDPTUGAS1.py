@@ -69,3 +69,78 @@ def cari_buku():
         print(tabel)
     else:
         print("Buku tidak ditemukan.")
+
+def ubah_buku():
+    print("======= Ubah Buku =======")
+    kode_buku = input("Masukkan Kode Buku yang ingin diubah: ")
+    index = Cari_buku(kode_buku)
+
+    if index != -1:
+        judul_buku = input("Masukkan Judul Buku baru: ")
+        pengarang = input("Masukkan Pengarang baru: ")
+
+        try:
+            tahun_terbit = int(input("Masukkan Tahun Terbit baru: "))
+            jumlah_stok = int(input("Masukkan Jumlah Stok baru: "))
+
+            if tahun_terbit < 0 or jumlah_stok < 0:
+                print("Tahun terbit dan jumlah stok harus berupa angka positif.")
+                return
+
+            Data_buku[index] = [kode_buku, judul_buku, pengarang, tahun_terbit, jumlah_stok]
+            print("Buku berhasil diubah.")
+
+        except ValueError:
+            print("Tahun terbit dan jumlah stok harus berupa angka.")
+    else:
+        print("Buku tidak ditemukan.")
+
+def hapus_buku():
+    print("======= Hapus Buku =======")
+    kode_buku = input("Masukkan Kode Buku yang ingin dihapus: ")
+    index = Cari_buku(kode_buku)
+
+    if index != -1:
+        Data_buku.pop(index)
+        print("Buku berhasil dihapus.")
+    else:
+        print("Buku tidak ditemukan.")
+
+def bubble_sort_buku():
+    n = len(Data_buku)
+    for i in range(n):
+        berubah = False
+
+        for j in range(0, n-i-1):
+            if Data_buku[j][1] > Data_buku[j+1][1]:
+                Data_buku[j], Data_buku[j+1] = Data_buku[j+1], Data_buku[j]
+                berubah = True
+
+        if not berubah:
+            break
+
+    print("Buku berhasil diurutkan berdasarkan judul.")
+    tampilkan_buku()
+
+def selection_sort_buku():
+    n = len(Data_buku)
+
+    for i in range(n):
+        terkecil = i
+
+        for j in range(i+1, n):
+            if Data_buku[j][3] < Data_buku[terkecil][3]:
+                terkecil = j
+
+        Data_buku[i], Data_buku[terkecil] = Data_buku[terkecil], Data_buku[i]
+
+    print("Buku berhasil diurutkan berdasarkan tahun.")
+    tampilkan_buku()
+
+def total_stok_buku():
+    def hitung(data, indeks):
+        if indeks == len(data):
+            return 0
+        return data[indeks][4] + hitung(data, indeks + 1)
+    total_stok = hitung(Data_buku, 0)
+    print(f"Total stok semua buku: {total_stok}")
