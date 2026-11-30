@@ -17,3 +17,16 @@ def Cari_buku(kode_buku):
         if Data_buku[i][0] == kode_buku:
             return i
     return -1
+
+def tampilkan_buku():
+    print("======= Daftar Buku =======")
+
+    if not Data_buku:
+        print("buku yang kamu mau gak ada.")
+        return
+    
+    tabel = prettytable.PrettyTable()
+    tabel.field_names = ["Kode Buku", "Judul Buku", "Pengarang", "Tahun Terbit", "Jumlah Stok"]
+    for buku in Data_buku:
+        tabel.add_row(buku)
+    print(tabel)
